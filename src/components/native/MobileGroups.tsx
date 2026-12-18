@@ -21,6 +21,7 @@ import { t } from '../../i18n';
 
 interface MobileGroupsProps {
   navigation?: any;
+  language?: string;
 }
 
 export function MobileGroups({ navigation }: MobileGroupsProps) {

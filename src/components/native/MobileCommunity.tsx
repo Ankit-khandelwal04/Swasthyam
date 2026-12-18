@@ -17,6 +17,7 @@ import { t } from '../../i18n';
 
 interface MobileCommunityProps {
   navigation?: any;
+  language?: string;
 }
 
 const { width } = Dimensions.get('window');

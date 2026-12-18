@@ -15,6 +15,8 @@ import { Badge } from './Badge';
 import { t } from '../../i18n';
 
 interface MobileRecipesProps {
+  navigation?: any;
+  language?: string;
 }
 
 const recipes = [

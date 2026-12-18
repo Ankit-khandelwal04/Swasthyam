@@ -62,7 +62,7 @@ interface LogFormData {
 }
 
 const OIL_TYPES = [
-  'Sunflower Oil', 'Mustard Oil', 'Coconut Oil', 'Olive Oil', 
+  'Sunflower Oil', 'Mustard Oil', 'Coconut Oil', 'Olive Oil',
   'Groundnut Oil', 'Rice Bran Oil', 'Ghee', 'Vegetable Oil', 'Other'
 ];
 
@@ -76,7 +76,7 @@ export function FoodOilAnalyzerScreen() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [nutritionData, setNutritionData] = useState<NutritionData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Log modal states
   const [showLogModal, setShowLogModal] = useState(false);
   const [isLogging, setIsLogging] = useState(false);
@@ -126,7 +126,7 @@ RULES:
 
     try {
       console.log('[FoodAnalyzer] Sending to OpenRouter AI...');
-      
+
       const response = await fetch(OPENROUTER_API_URL, {
         method: 'POST',
         headers: getOpenRouterHeaders('SwasthTel Food Oil Analyzer'),
@@ -164,11 +164,11 @@ RULES:
 
       const data = await response.json();
       const generatedText = data.choices?.[0]?.message?.content;
-      
+
       if (!generatedText) {
         throw new Error('No response from AI');
       }
-      
+
       console.log('[FoodAnalyzer] Response preview:', generatedText.substring(0, 200));
 
       // Parse JSON from response
@@ -215,17 +215,17 @@ RULES:
 
       const result = await (useCamera
         ? ImagePicker.launchCameraAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsEditing: true,
-            aspect: [4, 3],
-            quality: 0.8,
-          })
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          allowsEditing: true,
+          aspect: [4, 3],
+          quality: 0.8,
+        })
         : ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ImagePicker.MediaTypeOptions.Images,
-            allowsEditing: true,
-            aspect: [4, 3],
-            quality: 0.8,
-          }));
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          allowsEditing: true,
+          aspect: [4, 3],
+          quality: 0.8,
+        }));
 
       if (!result.canceled && result.assets[0]) {
         const uri = result.assets[0].uri;
@@ -334,7 +334,7 @@ RULES:
       if (response.success) {
         setLogSuccess(true);
         setShowLogModal(false);
-        
+
         // Check if user has exceeded their daily oil limit
         try {
           const statusResponse = await apiService.getUserOilStatus();
@@ -349,7 +349,7 @@ RULES:
         } catch (checkErr) {
           console.log('Could not check oil status:', checkErr);
         }
-        
+
         Alert.alert(
           '✅ Logged Successfully!',
           `${logForm.foodName} (${logForm.oilAmount}ml oil) has been added to your daily log.`,
@@ -444,8 +444,8 @@ RULES:
                     <Ionicons
                       name={
                         meal === 'Breakfast' ? 'sunny' :
-                        meal === 'Lunch' ? 'restaurant' :
-                        meal === 'Snack' ? 'cafe' : 'moon'
+                          meal === 'Lunch' ? 'restaurant' :
+                            meal === 'Snack' ? 'cafe' : 'moon'
                       }
                       size={20}
                       color={logForm.mealType === meal ? '#fff' : '#666'}
@@ -516,7 +516,7 @@ RULES:
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#1b4a5a" />
-      
+
       {/* Header */}
       <LinearGradient
         colors={['#1b4a5a', '#0f3a47']}
@@ -700,10 +700,10 @@ RULES:
                   <Text style={styles.healthScoreMax}>/10</Text>
                 </View>
                 <View style={[styles.healthBadge, { backgroundColor: nutritionData.isHealthy ? '#dcfce7' : '#fef2f2' }]}>
-                  <Ionicons 
-                    name={nutritionData.isHealthy ? 'checkmark-circle' : 'alert-circle'} 
-                    size={16} 
-                    color={nutritionData.isHealthy ? '#22c55e' : '#ef4444'} 
+                  <Ionicons
+                    name={nutritionData.isHealthy ? 'checkmark-circle' : 'alert-circle'}
+                    size={16}
+                    color={nutritionData.isHealthy ? '#22c55e' : '#ef4444'}
                   />
                   <Text style={[styles.healthBadgeText, { color: nutritionData.isHealthy ? '#22c55e' : '#ef4444' }]}>
                     {nutritionData.isHealthy ? 'Healthy Choice' : 'High Oil Content'}

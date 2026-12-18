@@ -23,6 +23,7 @@ import { t } from '../../i18n';
 interface MobileProfileProps {
   onLogout?: () => void;
   navigation?: any;
+  language?: string;
 }
 
 const { width } = Dimensions.get('window');

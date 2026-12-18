@@ -15,6 +15,8 @@ import { Progress } from './Progress';
 import { t } from '../../i18n';
 
 interface MobileEducationProps {
+  navigation?: any;
+  language?: string;
 }
 
 const courses = [

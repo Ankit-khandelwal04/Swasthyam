@@ -15,6 +15,7 @@ import { t } from '../../i18n';
 
 interface MobileChallengesProps {
   navigation?: any;
+  language?: string;
 }
 
 const activeChallenges = [
@@ -78,8 +79,41 @@ const leaderboard = [
   { rank: 12, name: 'You', city: 'Chennai', reduction: 18, points: 1850, isCurrentUser: true },
 ];
 
-export function MobileChallenges({ navigation }: MobileChallengesProps) {
+export function MobileChallenges({ navigation, language = 'en' }: MobileChallengesProps) {
   const [selectedTab, setSelectedTab] = useState<'my' | 'explore' | 'leaderboard'>('my');
+
+  const text = {
+    en: {
+      title: 'Challenges',
+      subtitle: 'Earn points & build healthy habits',
+      points: 'Points',
+      streak: 'Day Streak',
+      rank: 'Rank',
+      myChallenges: 'My Challenges',
+      explore: 'Explore',
+      leaderboard: 'Leaderboard',
+      reward: 'pts',
+      participants: 'participants',
+      join: 'Join',
+      reduction: 'Reduction',
+    },
+    hi: {
+      title: 'चुनौतियाँ',
+      subtitle: 'अंक कमाएं और स्वस्थ आदतें बनाएं',
+      points: 'अंक',
+      streak: 'दिन की स्ट्रीक',
+      rank: 'रैंक',
+      myChallenges: 'मेरी चुनौतियाँ',
+      explore: 'एक्सप्लोर',
+      leaderboard: 'लीडरबोर्ड',
+      reward: 'अंक',
+      participants: 'प्रतिभागी',
+      join: 'शामिल हों',
+      reduction: 'कमी',
+    },
+  };
+
+  const t = text[language as keyof typeof text] || text.en;
 
   const renderActiveChallenge = ({ item }: { item: typeof activeChallenges[0] }) => (
     <Card style={styles.challengeCard}>

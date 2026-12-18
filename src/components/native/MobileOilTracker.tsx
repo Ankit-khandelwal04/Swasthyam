@@ -26,6 +26,7 @@ import { t } from '../../i18n';
 interface MobileOilTrackerProps {
   navigation?: any;
   route?: { params?: { targetDate?: string } };
+  language?: string;
 }
 
 interface OilEntry {

@@ -190,7 +190,7 @@ class ApiService {
   }
 
   // Family member endpoints
-  async searchUsers(query: string): Promise<ApiResponse<Array<{ _id: string; email: string; name: string; avatar?: string }>>> {
+  async searchFamilyUsers(query: string): Promise<ApiResponse<Array<{ _id: string; email: string; name: string; avatar?: string }>>> {
     return this.request(`${API_ENDPOINTS.AUTH.SEARCH_USERS}?query=${encodeURIComponent(query)}`, {
       method: 'GET',
     });

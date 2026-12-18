@@ -122,12 +122,7 @@ export function NotificationsScreen({ navigation }: NotificationsScreenProps) {
   };
 
   const handleMarkAllRead = async () => {
-    const stored = await notificationService.getStoredNotifications();
-    for (const n of stored) {
-      if (!n.read) {
-        await notificationService.markAsRead(n.id);
-      }
-    }
+    await notificationService.markAllAsRead();
     await loadNotifications();
   };
 

@@ -29,8 +29,8 @@ interface Message {
 }
 
 const quickActions = [
-  { id: 'recipes', label: 'Recipes', icon: 'restaurant' as const, colors: ['#fcaf56', '#f59e0b'] },
-  { id: 'report', label: 'My Report', icon: 'bar-chart' as const, colors: ['#1b4a5a', '#0f3a47'] },
+  { id: 'recipes', label: 'Recipes', icon: 'restaurant' as const, colors: ['#fcaf56', '#f59e0b'] as const },
+  { id: 'report', label: 'My Report', icon: 'bar-chart' as const, colors: ['#1b4a5a', '#0f3a47'] as const },
 ];
 
 const suggestedPrompts = [
@@ -43,17 +43,17 @@ const suggestedPrompts = [
 export function SuperNani({ isOpen, onClose, language = 'en' }: SuperNaniProps) {
   const [currentScreen, setCurrentScreen] = useState<'onboarding' | 'home' | 'chat'>('chat');
   const [messages, setMessages] = useState<Message[]>([
-    { 
-      id: 1, 
-      text: "Namaste! I'm Super Nani, your trusted companion for healthy cooking and oil management. I can help you with:\n\n• Oil usage tips & healthy cooking\n• Low-oil recipes\n• Nutrition advice\n• Eating habits guidance\n\nHow can I help you today?", 
-      sender: 'nani', 
-      timestamp: new Date() 
+    {
+      id: 1,
+      text: "Namaste! I'm Super Nani, your trusted companion for healthy cooking and oil management. I can help you with:\n\n• Oil usage tips & healthy cooking\n• Low-oil recipes\n• Nutrition advice\n• Eating habits guidance\n\nHow can I help you today?",
+      sender: 'nani',
+      timestamp: new Date()
     }
   ]);
   const [inputMessage, setInputMessage] = useState('');
   const [hasSeenOnboarding, setHasSeenOnboarding] = useState(true); // Skip onboarding for now
   const [isLoading, setIsLoading] = useState(false);
-  const [conversationHistory, setConversationHistory] = useState<Array<{role: string; content: string}>>([]);
+  const [conversationHistory, setConversationHistory] = useState<Array<{ role: string; content: string }>>([]);
   const scrollViewRef = useRef<ScrollView>(null);
 
   // Keywords for topic filtering
@@ -90,7 +90,7 @@ export function SuperNani({ isOpen, onClose, language = 'en' }: SuperNaniProps) 
 
   const getAIResponse = async (userMessage: string): Promise<string> => {
     console.log('[SuperNani] getAIResponse called with:', userMessage);
-    
+
     // Check if topic is allowed
     if (!isTopicAllowed(userMessage)) {
       console.log('[SuperNani] Topic not allowed');
@@ -134,14 +134,14 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
       const messagesForAPI = [
         { role: 'user', content: systemPrompt + "\n\nPlease acknowledge and respond in character." },
         { role: 'assistant', content: "Namaste, beta! I'm Super Nani, ready to help you with healthy cooking and oil management. Ask me anything about cooking, recipes, or nutrition! 🙏" },
-        ...newHistory.slice(-10).map((msg: {role: string; content: string}) => ({
+        ...newHistory.slice(-10).map((msg: { role: string; content: string }) => ({
           role: msg.role === 'user' ? 'user' : 'assistant',
           content: msg.content
         })),
       ];
 
       console.log('[SuperNani] Sending request to OpenRouter...');
-      
+
       const response = await fetch(OPENROUTER_API_URL, {
         method: 'POST',
         headers: getOpenRouterHeaders('SwasthTel Super Nani'),
@@ -163,7 +163,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
 
       const data = await response.json();
       console.log('[SuperNani] Response data:', JSON.stringify(data, null, 2));
-      
+
       const aiResponse = data.choices?.[0]?.message?.content;
 
       if (!aiResponse) {
@@ -199,7 +199,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
     console.log('[SuperNani] handleSendMessage called');
     console.log('[SuperNani] inputMessage:', inputMessage);
     console.log('[SuperNani] isLoading:', isLoading);
-    
+
     if (!inputMessage.trim() || isLoading) {
       console.log('[SuperNani] Exiting early - empty input or loading');
       return;
@@ -224,7 +224,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
       console.log('[SuperNani] Calling getAIResponse...');
       const aiResponse = await getAIResponse(userInput);
       console.log('[SuperNani] Got AI response:', aiResponse?.substring(0, 100));
-      
+
       const naniResponse: Message = {
         id: Date.now() + 1,
         text: aiResponse,
@@ -272,7 +272,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
       };
       setMessages(prev => [...prev, tipMessage]);
       setIsLoading(true);
-      
+
       try {
         const aiResponse = await getAIResponse("Show me oil reduction tips");
         const naniResponse: Message = {
@@ -316,10 +316,10 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
           <Ionicons name="restaurant" size={48} color="#fff" />
         </LinearGradient>
       </View>
-      
+
       <Text style={styles.onboardingTitle}>Meet Super Nani</Text>
       <Text style={styles.onboardingSubtitle}>Your AI cooking companion</Text>
-      
+
       <View style={styles.featuresContainer}>
         <View style={styles.featureItem}>
           <Ionicons name="bulb" size={24} color="#fcaf56" />
@@ -338,8 +338,8 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
           <Text style={styles.featureText}>24/7 chat support</Text>
         </View>
       </View>
-      
-      <TouchableOpacity 
+
+      <TouchableOpacity
         onPress={handleOnboardingComplete}
         activeOpacity={0.8}
       >
@@ -356,7 +356,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
   );
 
   const renderHome = () => (
-    <ScrollView 
+    <ScrollView
       style={styles.homeScrollView}
       contentContainerStyle={styles.homeContainer}
       showsVerticalScrollIndicator={false}
@@ -371,11 +371,11 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
         >
           <Ionicons name="restaurant" size={32} color="#fff" />
         </LinearGradient>
-        
+
         <Text style={styles.homeTitle}>Hi! I'm Super Nani</Text>
         <Text style={styles.homeSubtitle}>How can I help you today?</Text>
       </LinearGradient>
-      
+
       {/* Quick Actions */}
       <View style={styles.quickActionsContainer}>
         {quickActions.map((action) => (
@@ -396,7 +396,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
           </TouchableOpacity>
         ))}
       </View>
-      
+
       {/* Suggested Prompts */}
       <View style={styles.suggestedPromptsContainer}>
         <Text style={styles.suggestedPromptsTitle}>Suggested Questions</Text>
@@ -411,7 +411,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
           </TouchableOpacity>
         ))}
       </View>
-      
+
       <TouchableOpacity
         onPress={() => setCurrentScreen('chat')}
         activeOpacity={0.8}
@@ -432,88 +432,88 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
   const renderChat = () => {
     console.log('[SuperNani] renderChat called, messages count:', messages.length);
     console.log('[SuperNani] Last message:', messages[messages.length - 1]?.text?.substring(0, 50));
-    
+
     return (
-    <KeyboardAvoidingView 
-      style={styles.chatContainer}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={100}
-    >
-      {/* Messages */}
-      <ScrollView
-        ref={scrollViewRef}
-        style={styles.messagesContainer}
-        contentContainerStyle={styles.messagesContent}
-        showsVerticalScrollIndicator={false}
+      <KeyboardAvoidingView
+        style={styles.chatContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={100}
       >
-        {messages.map((message) => (
-          <View
-            key={message.id}
-            style={[
-              styles.messageBubble,
-              message.sender === 'user' ? styles.userMessage : styles.naniMessage
-            ]}
-          >
-            {message.sender === 'nani' && (
+        {/* Messages */}
+        <ScrollView
+          ref={scrollViewRef}
+          style={styles.messagesContainer}
+          contentContainerStyle={styles.messagesContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {messages.map((message) => (
+            <View
+              key={message.id}
+              style={[
+                styles.messageBubble,
+                message.sender === 'user' ? styles.userMessage : styles.naniMessage
+              ]}
+            >
+              {message.sender === 'nani' && (
+                <LinearGradient
+                  colors={['#1b4a5a', '#0f3a47']}
+                  style={styles.naniMessageIcon}
+                >
+                  <Ionicons name="restaurant" size={16} color="#fff" />
+                </LinearGradient>
+              )}
+              <View style={styles.messageContent}>
+                <Text style={[
+                  styles.messageText,
+                  message.sender === 'user' ? styles.userMessageText : styles.naniMessageText
+                ]}>
+                  {message.text}
+                </Text>
+              </View>
+            </View>
+          ))}
+          {isLoading && (
+            <View style={[styles.messageBubble, styles.naniMessage]}>
               <LinearGradient
                 colors={['#1b4a5a', '#0f3a47']}
                 style={styles.naniMessageIcon}
               >
                 <Ionicons name="restaurant" size={16} color="#fff" />
               </LinearGradient>
-            )}
-            <View style={styles.messageContent}>
-              <Text style={[
-                styles.messageText,
-                message.sender === 'user' ? styles.userMessageText : styles.naniMessageText
-              ]}>
-                {message.text}
-              </Text>
-            </View>
-          </View>
-        ))}
-        {isLoading && (
-          <View style={[styles.messageBubble, styles.naniMessage]}>
-            <LinearGradient
-              colors={['#1b4a5a', '#0f3a47']}
-              style={styles.naniMessageIcon}
-            >
-              <Ionicons name="restaurant" size={16} color="#fff" />
-            </LinearGradient>
-            <View style={styles.messageContent}>
-              <View style={styles.typingIndicator}>
-                <ActivityIndicator size="small" color="#1b4a5a" />
-                <Text style={styles.typingText}>Super Nani is thinking...</Text>
+              <View style={styles.messageContent}>
+                <View style={styles.typingIndicator}>
+                  <ActivityIndicator size="small" color="#1b4a5a" />
+                  <Text style={styles.typingText}>Super Nani is thinking...</Text>
+                </View>
               </View>
             </View>
+          )}
+        </ScrollView>
+
+        {/* Input Bar */}
+        <View style={styles.inputContainer}>
+          <View style={styles.inputWrapper}>
+            <TextInput
+              style={styles.input}
+              value={inputMessage}
+              onChangeText={setInputMessage}
+              placeholder="Ask Super Nani..."
+              placeholderTextColor="#999"
+              multiline
+              maxLength={500}
+              editable={!isLoading}
+            />
+            <TouchableOpacity
+              style={[styles.sendButton, (!inputMessage.trim() || isLoading) && styles.sendButtonDisabled]}
+              onPress={handleSendMessage}
+              disabled={!inputMessage.trim() || isLoading}
+            >
+              <Ionicons name="send" size={20} color="#fff" />
+            </TouchableOpacity>
           </View>
-        )}
-      </ScrollView>
-      
-      {/* Input Bar */}
-      <View style={styles.inputContainer}>
-        <View style={styles.inputWrapper}>
-          <TextInput
-            style={styles.input}
-            value={inputMessage}
-            onChangeText={setInputMessage}
-            placeholder="Ask Super Nani..."
-            placeholderTextColor="#999"
-            multiline
-            maxLength={500}
-            editable={!isLoading}
-          />
-          <TouchableOpacity
-            style={[styles.sendButton, (!inputMessage.trim() || isLoading) && styles.sendButtonDisabled]}
-            onPress={handleSendMessage}
-            disabled={!inputMessage.trim() || isLoading}
-          >
-            <Ionicons name="send" size={20} color="#fff" />
-          </TouchableOpacity>
         </View>
-      </View>
-    </KeyboardAvoidingView>
-  );
+      </KeyboardAvoidingView>
+    );
   };
 
   // If not open, don't render (for backward compatibility)
@@ -536,7 +536,7 @@ If asked about unrelated topics, politely redirect to your expertise areas.`;
           {/* Placeholder for alignment */}
         </View>
       </View>
-      
+
       {/* Content - Always show chat */}
       {renderChat()}
     </SafeAreaView>
@@ -588,7 +588,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  
+
   // Onboarding styles
   onboardingContainer: {
     flex: 1,
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  
+
   // Home styles
   homeScrollView: {
     flex: 1,
@@ -807,7 +807,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  
+
   // Chat styles
   chatContainer: {
     flex: 1,
